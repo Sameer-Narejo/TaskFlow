@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow: Plan, track and ship work as a team</title>
+  <meta name="description" content="TaskFlow helps teams plan projects, track tasks and hit deadlines. Try it free for 14 days.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TaskFlow: Plan, track and ship work as a team">
+  <meta property="og:description" content="TaskFlow helps teams plan projects, track tasks and hit deadlines. Try it free for 14 days.">
+  <meta property="og:image" content="https://taskflow-saas.vercel.app/images/og-image.png">
+  <meta property="og:url" content="https://taskflow-saas.vercel.app">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
+    <symbol id="i-timeline" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M16 2v3"/><path d="M3 9h18"/><path d="M8 2v3"/><path d="M17 13h-6"/><path d="M13 17H7"/><path d="M7 13h.01"/><path d="M17 17h.01"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M15 8V2"/><path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z"/><path d="M9 8V2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-tasks" viewBox="0 0 24 24"><path d="M21 10.656V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12.344"/><path d="m9 11 3 3L22 4"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a class="logo" href="#top" aria-label="TaskFlow home">
+        <span class="logo-mark"><svg class="icon"><use href="#i-check"/></svg></span>
+        <span class="logo-word">TaskFlow</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <svg class="icon icon-open"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close"><use href="#i-x"/></svg>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="nav-login" href="#signup">Log in</a>
+          <a class="btn btn-primary" href="#signup">Start free trial</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="badge"><span class="badge-dot"></span>New: Timeline view is here</p>
+        <h1>Plan, track and ship work, all in one place.</h1>
+        <p class="hero-sub">TaskFlow brings your team's tasks, deadlines and files together, so everyone knows what to do next. No more lost messages or messy spreadsheets.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#signup">Start free trial</a>
+          <a class="btn btn-outline btn-lg" href="#how">See how it works</a>
+        </div>
+        <p class="hero-note">Free for 14 days. No credit card needed.</p>
+        <div class="trust">
+          <div class="avatar-stack">
+            <img src="images/avatars/ahmed-160.webp" srcset="images/avatars/ahmed-160.webp 160w, images/avatars/ahmed-320.webp 320w" sizes="40px" width="40" height="40" alt="TaskFlow customer Ahmed">
+            <img src="images/avatars/emma-160.webp" srcset="images/avatars/emma-160.webp 160w, images/avatars/emma-320.webp 320w" sizes="40px" width="40" height="40" alt="TaskFlow customer Emma">
+            <img src="images/avatars/james-160.webp" srcset="images/avatars/james-160.webp 160w, images/avatars/james-320.webp 320w" sizes="40px" width="40" height="40" alt="TaskFlow customer James">
+            <img src="images/avatars/priya-160.webp" srcset="images/avatars/priya-160.webp 160w, images/avatars/priya-320.webp 320w" sizes="40px" width="40" height="40" alt="TaskFlow customer Priya">
+            <img src="images/avatars/lucas-160.webp" srcset="images/avatars/lucas-160.webp 160w, images/avatars/lucas-320.webp 320w" sizes="40px" width="40" height="40" alt="TaskFlow customer Lucas">
+          </div>
+          <div class="trust-text">
+            <p class="trust-teams">Trusted by 2,400+ teams</p>
+            <p class="trust-rating">
+              <span class="stars" role="img" aria-label="Rated 4.8 out of 5">
+                <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+              </span>
+              <span>4.8/5 rating</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="container mockup-wrap">
+        <div class="app-window" role="img" aria-label="Preview of the TaskFlow board">
+          <div class="window-bar" aria-hidden="true">
+            <span class="dots"><span></span><span></span><span></span></span>
+            <span class="address">app.taskflow.io/website-launch</span>
+          </div>
+          <div class="app" aria-hidden="true">
+            <aside class="app-sidebar">
+              <div class="app-logo">
+                <span class="logo-mark logo-mark-sm"><svg class="icon"><use href="#i-check"/></svg></span>
+                TaskFlow
+              </div>
+              <ul class="app-menu">
+                <li><svg class="icon"><use href="#i-home"/></svg>Home</li>
+                <li><svg class="icon"><use href="#i-tasks"/></svg>My tasks</li>
+                <li><svg class="icon"><use href="#i-inbox"/></svg>Inbox<span class="count">3</span></li>
+              </ul>
+              <p class="app-label">Projects</p>
+              <ul class="app-projects">
+                <li class="active"><span class="pdot pdot-indigo"></span>Website Launch</li>
+                <li><span class="pdot pdot-mint"></span>Mobile app</li>
+                <li><span class="pdot pdot-amber"></span>Marketing</li>
+              </ul>
+            </aside>
+            <div class="app-main">
+              <div class="app-top">
+                <span class="app-title">Website Launch</span>
+                <span class="app-tabs"><span class="tab active">Board</span><span class="tab">Timeline</span><span class="tab">List</span></span>
+                <span class="app-people"><span class="av av-sm av-a">SM</span><span class="av av-sm av-b">DO</span><span class="av av-sm av-c">MC</span></span>
+              </div>
+              <div class="board">
+                <div class="col col-todo">
+                  <p class="col-title">To do <span>4</span></p>
+                  <div class="task"><p class="task-title">Write homepage copy</p><div class="task-meta"><span class="tag tag-high">High</span><span class="due"><svg class="icon"><use href="#i-calendar"/></svg>Dec 18</span></div><span class="av av-a">SM</span></div>
+                  <div class="task"><p class="task-title">Set up SEO basics</p><div class="task-meta"><span class="tag tag-design">Design</span><span class="due"><svg class="icon"><use href="#i-calendar"/></svg>Dec 20</span></div><span class="av av-b">DO</span></div>
+                  <div class="task"><p class="task-title">Plan launch email</p><div class="task-meta"><span class="tag tag-high">High</span><span class="due"><svg class="icon"><use href="#i-calendar"/></svg>Dec 22</span></div><span class="av av-c">MC</span></div>
+                </div>
+                <div class="col col-progress">
+                  <p class="col-title">In progress <span>3</span></p>
+                  <div class="task"><p class="task-title">Design hero section</p><div class="task-meta"><span class="tag tag-design">Design</span></div><div class="progress"><span class="bar"><span></span></span><span class="pct">60%</span></div><span class="av av-b">DO</span></div>
+                  <div class="task"><p class="task-title">Build sign-up form</p><div class="task-meta"><span class="tag tag-high">High</span><span class="due"><svg class="icon"><use href="#i-calendar"/></svg>Dec 19</span></div><span class="av av-a">SM</span></div>
+                  <div class="task"><p class="task-title">Pricing page layout</p><div class="task-meta"><span class="tag tag-design">Design</span><span class="due"><svg class="icon"><use href="#i-calendar"/></svg>Dec 21</span></div><span class="av av-c">MC</span></div>
+                </div>
+                <div class="col col-done">
+                  <p class="col-title">Done <span>5</span></p>
+                  <div class="task"><p class="task-title">Pick brand fonts</p><div class="task-meta"><span class="tag tag-done">Done</span></div><span class="av av-c">MC</span></div>
+                  <div class="task"><p class="task-title">Wireframes</p><div class="task-meta"><span class="tag tag-done">Done</span></div><span class="av av-b">DO</span></div>
+                  <div class="task"><p class="task-title">Set up hosting</p><div class="task-meta"><span class="tag tag-done">Done</span></div><span class="av av-a">SM</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos" aria-labelledby="logos-title">
+      <div class="container">
+        <h2 class="logos-title" id="logos-title">Teams at fast-growing startups use TaskFlow</h2>
+        <ul class="logo-row">
+          <li><svg class="wordmark" viewBox="0 0 200 32" role="img" aria-label="Northwind Labs"><circle cx="12" cy="16" r="9"/><text x="30" y="23">Northwind Labs</text></svg></li>
+          <li><svg class="wordmark" viewBox="0 0 160 32" role="img" aria-label="Pixelcraft"><rect x="3" y="7" width="18" height="18" rx="3"/><text x="30" y="23">Pixelcraft</text></svg></li>
+          <li><svg class="wordmark" viewBox="0 0 130 32" role="img" aria-label="Orbitly"><circle cx="12" cy="16" r="9" fill="none" stroke-width="4"/><text x="30" y="23">Orbitly</text></svg></li>
+          <li><svg class="wordmark" viewBox="0 0 165 32" role="img" aria-label="Brightside"><path d="M3 25 12 7l9 18z"/><text x="30" y="23">Brightside</text></svg></li>
+          <li><svg class="wordmark" viewBox="0 0 175 32" role="img" aria-label="Hexa Studio"><path d="M12 6l9 5v10l-9 5-9-5V11z"/><text x="30" y="23">Hexa Studio</text></svg></li>
+          <li><svg class="wordmark" viewBox="0 0 140 32" role="img" aria-label="Lumen AI"><path d="M12 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><text x="30" y="23">Lumen AI</text></svg></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Features</p>
+          <h2 id="features-title">Everything your team needs to stay on track</h2>
+          <p class="section-sub">Simple enough to start in minutes. Powerful enough to run your whole company.</p>
+        </div>
+        <div class="grid">
+          <article class="card feature">
+            <span class="icon-circle"><svg class="icon"><use href="#i-board"/></svg></span>
+            <h3>Boards and lists</h3>
+            <p>Drag tasks between To do, In progress and Done. See every project at a glance.</p>
+          </article>
+          <article class="card feature">
+            <span class="icon-circle"><svg class="icon"><use href="#i-timeline"/></svg></span>
+            <h3>Timeline view</h3>
+            <p>Plan projects on a timeline and spot delays before they happen.</p>
+          </article>
+          <article class="card feature">
+            <span class="icon-circle"><svg class="icon"><use href="#i-users"/></svg></span>
+            <h3>Team workload</h3>
+            <p>See who is busy and who has room, so nobody burns out.</p>
+          </article>
+          <article class="card feature">
+            <span class="icon-circle"><svg class="icon"><use href="#i-bell"/></svg></span>
+            <h3>Smart reminders</h3>
+            <p>Get a nudge before a deadline, not after it.</p>
+          </article>
+          <article class="card feature">
+            <span class="icon-circle"><svg class="icon"><use href="#i-message"/></svg></span>
+            <h3>Comments and files</h3>
+            <p>Talk about a task right inside the task. Attach files in one click.</p>
+          </article>
+          <article class="card feature">
+            <span class="icon-circle"><svg class="icon"><use href="#i-plug"/></svg></span>
+            <h3>Integrations</h3>
+            <p>Connect Slack, Google Drive, GitHub and 50+ more tools.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="how-title">Get your team running in 3 steps</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Create your workspace</h3>
+              <p>Sign up with your email and name your workspace. Takes about 1 minute.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Invite your team</h3>
+              <p>Add teammates by email and set up your first project from a template.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Plan and track</h3>
+              <p>Add tasks, set due dates and watch progress update in real time.</p>
+            </div>
+          </li>
+        </ol>
+        <div class="timeline-window" role="img" aria-label="Preview of the TaskFlow timeline view">
+          <div class="window-bar" aria-hidden="true">
+            <span class="dots"><span></span><span></span><span></span></span>
+            <span class="address">Website Launch · Timeline</span>
+          </div>
+          <div class="timeline" aria-hidden="true">
+            <div class="tl-head"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            <div class="tl-row"><span class="tl-name">Wireframes</span><span class="tl-bar tl-1">Wireframes</span></div>
+            <div class="tl-row"><span class="tl-name">Design hero</span><span class="tl-bar tl-2">Design hero</span></div>
+            <div class="tl-row"><span class="tl-name">Build forms</span><span class="tl-bar tl-3">Build forms</span></div>
+            <div class="tl-row"><span class="tl-name">Launch</span><span class="tl-bar tl-4">Launch</span></div>
+          </div>
+        </div>
+        <div class="center">
+          <a class="btn btn-primary btn-lg" href="#signup">Start free trial</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="testimonials-title">Teams love working with TaskFlow</h2>
+        </div>
+        <div class="grid">
+          <figure class="card quote">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+            <blockquote><p>"We moved off spreadsheets in one afternoon. Now our standups take 10 minutes instead of 30."</p></blockquote>
+            <figcaption>
+              <img src="images/avatars/sara-160.webp" srcset="images/avatars/sara-160.webp 160w, images/avatars/sara-320.webp 320w" sizes="48px" width="48" height="48" alt="Sara Malik" loading="lazy">
+              <span><strong>Sara Malik</strong><span class="role">Founder, Pixelcraft</span></span>
+            </figcaption>
+          </figure>
+          <figure class="card quote">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+            <blockquote><p>"The workload view changed everything. I can finally see who needs help before deadlines slip."</p></blockquote>
+            <figcaption>
+              <img src="images/avatars/daniel-160.webp" srcset="images/avatars/daniel-160.webp 160w, images/avatars/daniel-320.webp 320w" sizes="48px" width="48" height="48" alt="Daniel Okafor" loading="lazy">
+              <span><strong>Daniel Okafor</strong><span class="role">Product Lead, Orbitly</span></span>
+            </figcaption>
+          </figure>
+          <figure class="card quote">
+            <span class="stars" role="img" aria-label="5 out of 5 stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+            <blockquote><p>"Our team saves about 5 hours each per week. TaskFlow paid for itself in the first month."</p></blockquote>
+            <figcaption>
+              <img src="images/avatars/mei-160.webp" srcset="images/avatars/mei-160.webp 160w, images/avatars/mei-320.webp 320w" sizes="48px" width="48" height="48" alt="Mei Chen" loading="lazy">
+              <span><strong>Mei Chen</strong><span class="role">Operations Manager, Lumen AI</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing" aria-labelledby="pricing-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Pricing</p>
+          <h2 id="pricing-title">Simple pricing that grows with you</h2>
+          <p class="section-sub">Start free. Upgrade when your team is ready.</p>
+        </div>
+        <div class="billing-switch">
+          <span class="switch-label" id="label-monthly">Monthly</span>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Yearly billing"><span class="switch-knob"></span></button>
+          <span class="switch-label" id="label-yearly">Yearly</span>
+          <span class="tag tag-done tag-save">2 months free</span>
+        </div>
+        <div class="grid pricing-grid">
+          <article class="card plan">
+            <h3>Starter</h3>
+            <p class="plan-for">Small teams trying it out</p>
+            <p class="plan-price">$<span class="price" data-monthly="0" data-yearly="0">0</span><span class="per">/user/mo</span></p>
+            <p class="plan-note">Free forever</p>
+            <ul class="plan-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Up to 5 users</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>3 projects</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Boards and lists</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Mobile app</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="#signup">Get started free</a>
+          </article>
+          <article class="card plan plan-pro">
+            <p class="plan-badge">Most popular</p>
+            <h3>Pro</h3>
+            <p class="plan-for">Growing teams</p>
+            <p class="plan-price">$<span class="price" data-monthly="12" data-yearly="10">12</span><span class="per">/user/mo</span></p>
+            <p class="plan-note billing-note" data-monthly="Billed monthly" data-yearly="Billed yearly">Billed monthly</p>
+            <ul class="plan-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Unlimited users and projects</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Timeline view</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Workload view</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Integrations</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Priority support</li>
+            </ul>
+            <a class="btn btn-primary btn-block" href="#signup">Start free trial</a>
+          </article>
+          <article class="card plan">
+            <h3>Business</h3>
+            <p class="plan-for">Larger teams</p>
+            <p class="plan-price">$<span class="price" data-monthly="24" data-yearly="20">24</span><span class="per">/user/mo</span></p>
+            <p class="plan-note billing-note" data-monthly="Billed monthly" data-yearly="Billed yearly">Billed monthly</p>
+            <ul class="plan-list">
+              <li><svg class="icon"><use href="#i-check"/></svg>Everything in Pro, plus</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Admin controls</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Advanced reports</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Single sign-on (SSO)</li>
+              <li><svg class="icon"><use href="#i-check"/></svg>Dedicated support</li>
+            </ul>
+            <a class="btn btn-outline btn-block" href="#signup">Contact sales</a>
+          </article>
+        </div>
+        <p class="pricing-foot">All paid plans start with a 14-day free trial. Cancel anytime.</p>
+      </div>
+    </section>
+
+    <section class="section section-mist" id="faq" aria-labelledby="faq-title">
+      <div class="container faq">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">Questions? We have answers.</h2>
+        </div>
+        <details>
+          <summary>Is there really a free trial?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Every paid plan starts with 14 days free, and you don't need a credit card to sign up.</p>
+        </details>
+        <details>
+          <summary>What happens after the trial ends?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>You choose a plan, or your workspace moves to the free Starter plan. You never lose your tasks.</p>
+        </details>
+        <details>
+          <summary>Can I change plans later?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes, you can upgrade, downgrade or cancel anytime from your settings.</p>
+        </details>
+        <details>
+          <summary>How does yearly billing work?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>You pay for 12 months at once and get 2 months free compared to monthly billing.</p>
+        </details>
+        <details>
+          <summary>Is my data safe?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Your data is encrypted and backed up every day. Business plans also get single sign-on (SSO).</p>
+        </details>
+        <details>
+          <summary>Do you offer support?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. All plans get email support with replies within 24 hours. Pro and Business get priority replies in under 4 hours.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="signup" id="signup" aria-labelledby="signup-title">
+      <div class="container signup-inner">
+        <h2 id="signup-title">Ready to bring order to your team's work?</h2>
+        <p class="signup-sub">Join 2,400+ teams using TaskFlow. Free for 14 days, no credit card needed.</p>
+        <form class="signup-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <label class="sr-only" for="email">Work email</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+          <input type="hidden" name="_subject" value="New TaskFlow trial sign-up">
+          <button class="btn btn-white" type="submit">Start free trial</button>
+        </form>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="signup-legal">By signing up you agree to our Terms and Privacy Policy.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo logo-light" href="#top" aria-label="TaskFlow home">
+          <span class="logo-mark"><svg class="icon"><use href="#i-check"/></svg></span>
+          <span class="logo-word">TaskFlow</span>
+        </a>
+        <p>The simple way for teams to plan and ship work.</p>
+      </div>
+      <div>
+        <h2 class="footer-title">Product</h2>
+        <ul class="footer-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-title">Connect</h2>
+        <ul class="footer-links">
+          <li><a href="https://github.com/Sameer-Narejo" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> TaskFlow. A portfolio project designed and built by Sameer Narejo.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
